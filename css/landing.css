@@ -119,29 +119,30 @@ nav ul li a:hover {
 #carre {
   position: relative; /* Permet de positionner les éléments enfants de manière absolue par rapport à ce carré */
   width: 650px;
-  height: 350px;
+  min-height: 350px;
   background-color: #ffffff;
   display: flex;
-  justify-content: space-between;
   padding: 20px;
   border: 1px solid #2e8b57;
 }
 
 .presentation {
-  display: flex;
-  justify-content: flex-start; /* Aligne le texte à gauche */
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 20px 36px;
+  box-sizing: border-box;
   width: 100%;
+  padding-inline: 20px;
 }
 
 .text {
   font-family: "IBM Plex Mono", "Courier New", monospace;
-  flex: 1; /* Le texte prend tout l'espace disponible à gauche */
   text-align: left;
   font-size: 1.26em;
   font-weight: 500;
   line-height: 1.3em;
-  padding: 7vh 4vw 5vh 2vw;
 }
 
 .text h1 {
@@ -156,8 +157,6 @@ nav ul li a:hover {
 .image-placeholder {
   width: 200px;
   height: 200px;
-  margin-top: 35px;
-  margin-right: 20px;
   overflow: hidden; /* Empêche l'image de dépasser */
   display: flex;
   justify-content: center;
@@ -170,9 +169,8 @@ nav ul li a:hover {
 }
 
 .logo-reseau {
-  position: absolute;
-  bottom: 20px; /* Positionne les logos à 20px du bas du carré */
-  right: 20px; /* Positionne les logos à 20px du côté droit du carré */
+  grid-column: 2;
+  justify-self: end;
 }
 
 .logo-reseau ul {
@@ -181,7 +179,6 @@ nav ul li a:hover {
   gap: 20px;
   padding: 0;
   margin: 0;
-  margin-right: 20px;
 }
 
 .logo-reseau ul li a {
@@ -491,21 +488,20 @@ footer {
   }
 
   #carre {
-    flex-direction: column;
     width: 90%;
-    height: auto;
+    min-height: 0;
     padding: 15px;
   }
 
   .presentation {
+    display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    gap: 0;
+    padding: 0;
   }
 
   .text {
     padding: 20px 10px;
-    text-align: left;
   }
 
   .image-placeholder {
@@ -513,7 +509,6 @@ footer {
   }
 
   .logo-reseau {
-    position: static;
     margin-top: 20px;
   }
 
