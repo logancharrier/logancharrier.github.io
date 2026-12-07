@@ -9,6 +9,35 @@ body {
   src: url("../fonts/Adieu-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/home/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/home/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("../fonts/home/space-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/home/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
 }
 
 body {
@@ -17,6 +46,34 @@ body {
   background-color: #f6f0e6;
   color: black;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 12px;
+  color: #fff;
+  background-color: #000;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
 }
 
 nav {
@@ -78,13 +135,22 @@ nav ul li a:hover {
 }
 
 .text {
-  font-family: IBM Plex Mono, sans-serif;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
   flex: 1; /* Le texte prend tout l'espace disponible à gauche */
   text-align: left;
   font-size: 1.26em;
   font-weight: 500;
   line-height: 1.3em;
   padding: 7vh 4vw 5vh 2vw;
+}
+
+.text h1 {
+  margin: 0;
+  font: inherit;
+}
+
+.text p {
+  margin: 1.3em 0 0;
 }
 
 .image-placeholder {
@@ -100,6 +166,7 @@ nav ul li a:hover {
 
 .image-placeholder img {
   width: 100%; /* Ajuste l'image à la largeur du conteneur */
+  height: auto;
 }
 
 .logo-reseau {
@@ -162,12 +229,8 @@ nav ul li a:hover {
   text-decoration: underline;
 }
 
-.arrow-down {
-  font-size: 10px;
-}
-
-.transition-to-projects i {
-  font-size: 1.5em;
+.transition-to-projects .icon {
+  font-size: 15px;
   margin-left: 10px;
 }
 
@@ -213,7 +276,6 @@ nav ul li a:hover {
 /* Style pour chaque projet */
 .project-item {
   width: 35%;
-  background-color: #f6f0e6;
   padding: 20px;
   text-align: left;
 }
@@ -227,12 +289,12 @@ nav ul li a:hover {
 
 /* Catégorie du projet */
 .project-category {
-  font-family: "Space Mono", sans-serif;
+  font-family: "Space Mono", "Courier New", monospace;
   font-size: 14px;
-  color: #9c9892;
+  color: #625c55;
   text-transform: uppercase;
 
-  font-weight: 500;
+  font-weight: 400;
   margin-top: 10px;
 }
 
@@ -254,7 +316,7 @@ nav ul li a:hover {
   padding: 12px 30px;
   font-size: 17px;
   color: #fff;
-  background: #2e8b57;
+  background: #246a46;
   font-family: "IBM Plex Sans", sans-serif;
   margin-bottom: 1%;
   transition: all 0.3s ease-in-out;
@@ -263,11 +325,11 @@ nav ul li a:hover {
 }
 
 .btn-see-all:hover {
-  background: #246a46;
+  background: #195438;
 }
 
 footer {
-  font-family: IBM Plex Mono, sans-serif;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
   font-size: 12.5px;
   font-weight: 400;
   position: static; /* Fixe le footer en bas */
@@ -334,14 +396,7 @@ footer {
   padding: 2px 0;
 }
 
-#burger-toggle i {
-  font-size: 14px;
-  position: relative;
-  top: 1px; /* Ajuste finement l'alignement vertical de l'icône */
-}
-
 #burger-links {
-  display: none;
   flex-direction: column;
   position: absolute;
   top: 100%;
@@ -365,7 +420,8 @@ footer {
   background-color: #f1f1f1;
 }
 
-#burger-links.burger-show {
+#burger-links:not([hidden]),
+#mobile-links:not([hidden]) {
   display: flex;
 }
 
@@ -379,6 +435,7 @@ footer {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    padding-block: 20px;
   }
 
   .desktop-menu {
@@ -401,7 +458,10 @@ footer {
     font-size: 20px;
     cursor: pointer;
     color: black;
-    padding-right: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
   }
 
   #mobile-links {
@@ -414,19 +474,6 @@ footer {
     gap: 10px;
     padding: 10px;
     z-index: 1000;
-
-    /* Animation */
-    opacity: 0;
-    transform: translateY(-10px);
-    pointer-events: none;
-    transition: all 0.3s ease;
-  }
-
-  #mobile-links.burger-show {
-    display: flex;
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
   }
 
   #mobile-links a {
@@ -434,6 +481,7 @@ footer {
     text-decoration: none;
     font-size: 14px;
     font-family: "Adieu", sans-serif;
+    padding-block: 5px;
   }
 
   /* SECTION HERO */
