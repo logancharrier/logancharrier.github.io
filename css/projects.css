@@ -13,13 +13,6 @@ hr {
   background-color: #e0e0e0;
 }
 
-@font-face {
-  font-family: "Adieu";
-  src: url("../fonts/Adieu-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -61,105 +54,19 @@ nav ul li a:hover {
   transition: 0.05s ease-in-out;
 }
 
-.hero {
-  display: flex;
-  justify-content: center; /* Centre horizontalement */
-  align-items: center; /* Centre verticalement */
-  padding: 4%; /* Supprime le padding pour un centrage parfait */
-}
-
-#carre {
-  position: relative; /* Permet de positionner les éléments enfants de manière absolue par rapport à ce carré */
-  width: 650px;
-  height: 350px;
-  background-color: #ffffff;
-  display: flex;
-  justify-content: space-between;
-  padding: 20px;
-  border: 1px solid #004eff;
-}
-
-.presentation {
-  display: flex;
-  justify-content: flex-start; /* Aligne le texte à gauche */
-  align-items: flex-start;
-  width: 100%;
-}
-
-.text {
-  font-family: IBM Plex Mono, sans-serif;
-  flex: 1; /* Le texte prend tout l'espace disponible à gauche */
-  text-align: left;
-  font-size: 1.2em;
-  font-weight: 500;
-  line-height: 1.3em;
-  padding: 5.8vh 4vw 5vh 2vw;
-}
-
-.image-placeholder {
-  width: 200px;
-  height: 200px;
-  margin-top: 35px;
-  margin-right: 20px;
-  overflow: hidden; /* Empêche l'image de dépasser */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-placeholder img {
-  width: 100%; /* Ajuste l'image à la largeur du conteneur */
-}
-
-.logo-reseau {
-  position: absolute;
-  bottom: 20px; /* Positionne les logos à 20px du bas du carré */
-  right: 20px; /* Positionne les logos à 20px du côté droit du carré */
-}
-
-.logo-reseau ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-  padding: 0;
-  margin: 0;
-  margin-right: 20px;
-}
-
-.logo-reseau ul li a {
-  color: black;
-  font-size: 16px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.logo-reseau ul li a:hover {
-  color: #004eff; /* Changement de couleur au survol */
-}
-
-#carre::before {
-  content: "";
-  position: absolute;
-  top: 10px; /* Décalage vers le bas */
-  left: 10px; /* Décalage vers la droite */
-  width: 100%;
-  height: 100%;
-  background-color: #004eff; /* Ombre avec opacité */
-
-  z-index: -1; /* Place l'ombre derrière */
+.intro-hero {
+  --intro-accent: #004eff;
 }
 
 .transition-to-projects {
   text-align: center;
-  margin-top: 50px;
+  margin: clamp(24px, 4vw, 52px) 0 clamp(40px, 6vw, 80px);
   font-family: "Adieu", sans-serif;
   font-size: 14px;
   font-weight: 400;
-  margin-bottom: 6%;
 }
 
 .transition-to-projects a {
-  margin-top: 11%;
   text-decoration: none;
   color: black; /* Couleur du texte (vert) */
   display: flex;
@@ -180,21 +87,21 @@ nav ul li a:hover {
   margin-left: 10px;
 }
 
+.projects,
 .before-projects-text {
-  font-family: Inter, sans-serif;
-  max-width: 1440px; /* Largeur maximale */
-  margin: 0 auto -40px; /* Centrage + espacement en bas */
-  padding-left: 19.3vw; /* Alignement avec les projets */
-  text-align: left; /* Alignement du texte à gauche */
-  font-size: 30px; /* Taille du texte */
-  font-weight: bold;
+  width: min(calc(100% - 48px), 1048px);
+  margin-inline: auto;
 }
 
-/* Section projets */
+.before-projects-text {
+  font-family: "Inter", Arial, sans-serif;
+  text-align: left;
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
+  font-weight: 600;
+}
+
 .projects {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 50px 8vw;
+  margin-block: 24px 52px;
   text-align: center;
 }
 
@@ -223,16 +130,18 @@ nav ul li a:hover {
 
 /* Conteneur des projets */
 .div-block {
+  --project-gap: 36px;
+
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
+  gap: var(--project-gap);
 }
 
 /* Style pour chaque projet */
 .project-item {
-  width: 35%;
+  width: calc((100% - var(--project-gap)) / 2);
   background-color: #f6f0e6;
-  padding: 20px;
   text-align: left;
 }
 
@@ -465,40 +374,6 @@ footer {
     font-family: "Adieu", sans-serif;
   }
 
-  .hero {
-    flex-direction: column;
-    padding: 20px;
-  }
-
-  #carre {
-    flex-direction: column;
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-    padding: 15px;
-  }
-
-  .presentation {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .text {
-    padding: 20px 10px;
-    font-size: 1em;
-    text-align: left;
-  }
-
-  .image-placeholder {
-    margin: 20px auto;
-  }
-
-  .logo-reseau {
-    position: static;
-    margin-top: 20px;
-  }
-
   /* TRANSITION */
   .transition-to-projects {
     margin-top: 30px;
@@ -506,25 +381,26 @@ footer {
     font-size: 13px;
   }
 
+  .projects,
   .before-projects-text {
-    padding-left: 5vw;
-    padding-right: 5vw;
-    font-size: 20px;
+    width: min(calc(100% - 40px), 420px);
+  }
+
+  .before-projects-text {
     text-align: center;
-    margin-bottom: 10px;
   }
 
   /* PROJETS */
   .div-block {
+    --project-gap: 24px;
+
     flex-direction: column;
     align-items: center;
   }
 
-  .project-item,
-  .project-item-bigger {
-    width: 90%;
+  .project-item {
+    width: 100%;
     text-align: center;
-    margin-bottom: 30px;
   }
 
   .project-category {

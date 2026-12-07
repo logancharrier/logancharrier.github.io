@@ -4,42 +4,6 @@ body {
   overflow-x: hidden;
 }
 
-@font-face {
-  font-family: "Adieu";
-  src: url("../fonts/Adieu-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/home/ibm-plex-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/home/ibm-plex-mono-500.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Mono";
-  src: url("../fonts/home/space-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/home/inter-600.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -107,101 +71,6 @@ nav ul li a {
 nav ul li a:hover {
   font-style: italic;
   transition: 0.05s ease-in-out;
-}
-
-.hero {
-  display: flex;
-  justify-content: center; /* Centre horizontalement */
-  align-items: center; /* Centre verticalement */
-  padding: 4%; /* Supprime le padding pour un centrage parfait */
-}
-
-#carre {
-  position: relative; /* Permet de positionner les éléments enfants de manière absolue par rapport à ce carré */
-  width: 650px;
-  min-height: 350px;
-  background-color: #ffffff;
-  display: flex;
-  padding: 20px;
-  border: 1px solid #2e8b57;
-}
-
-.presentation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 20px 36px;
-  box-sizing: border-box;
-  width: 100%;
-  padding-inline: 20px;
-}
-
-.text {
-  font-family: "IBM Plex Mono", "Courier New", monospace;
-  text-align: left;
-  font-size: 1.26em;
-  font-weight: 500;
-  line-height: 1.3em;
-}
-
-.text h1 {
-  margin: 0;
-  font: inherit;
-}
-
-.text p {
-  margin: 1.3em 0 0;
-}
-
-.image-placeholder {
-  width: 200px;
-  height: 200px;
-  overflow: hidden; /* Empêche l'image de dépasser */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-placeholder img {
-  width: 100%; /* Ajuste l'image à la largeur du conteneur */
-  height: auto;
-}
-
-.logo-reseau {
-  grid-column: 2;
-  justify-self: end;
-}
-
-.logo-reseau ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-  padding: 0;
-  margin: 0;
-}
-
-.logo-reseau ul li a {
-  color: black;
-  font-size: 16px;
-  text-decoration: none;
-  transition: 0.3s ease;
-}
-
-.logo-reseau ul li a:hover {
-  color: #2e8b57; /* Changement de couleur au survol */
-}
-
-#carre::before {
-  content: "";
-  position: absolute;
-  top: 10px; /* Décalage vers le bas */
-  left: 10px; /* Décalage vers la droite */
-  width: 100%;
-  height: 100%;
-  background-color: #2e8b57; /* Ombre avec opacité */
-
-  z-index: -1; /* Place l'ombre derrière */
 }
 
 .transition-to-projects {
@@ -482,36 +351,6 @@ footer {
   }
 
   /* SECTION HERO */
-  .hero {
-    flex-direction: column;
-    padding: 20px;
-  }
-
-  #carre {
-    width: 90%;
-    min-height: 0;
-    padding: 15px;
-  }
-
-  .presentation {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    padding: 0;
-  }
-
-  .text {
-    padding: 20px 10px;
-  }
-
-  .image-placeholder {
-    margin: 20px auto;
-  }
-
-  .logo-reseau {
-    margin-top: 20px;
-  }
-
   /* PROJETS */
   .div-block {
     flex-direction: column;

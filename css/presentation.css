@@ -1,0 +1,132 @@
+@font-face {
+  font-family: "Adieu";
+  src: url("../fonts/Adieu-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/home/ibm-plex-mono-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Mono";
+  src: url("../fonts/home/space-mono-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/home/inter-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/home/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+.intro-hero {
+  display: grid;
+  justify-items: center;
+  padding: clamp(20px, 4vw, 64px);
+}
+
+.intro-card {
+  --card-accent: var(--intro-accent, #2e8b57);
+
+  display: flex;
+  box-sizing: border-box;
+  width: min(100%, 692px);
+  min-height: 392px;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid var(--card-accent);
+  box-shadow: 10px 10px var(--card-accent);
+}
+
+.intro-card .presentation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 20px 36px;
+  width: 100%;
+  padding-inline: 20px;
+  box-sizing: border-box;
+}
+
+.intro-card .text {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.intro-card .text > * {
+  margin: 0;
+}
+
+.intro-card .text > * + * {
+  margin-block-start: 1rem;
+}
+
+.intro-card .text > :first-child {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.intro-card .image-placeholder {
+  display: grid;
+  place-items: center;
+  width: min(100%, 200px);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.intro-card .image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-card .logo-reseau {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.intro-card .logo-reseau ul {
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.intro-card .logo-reseau a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.intro-card .logo-reseau a:hover {
+  color: var(--card-accent);
+}
+
+@media (max-width: 768px) {
+  .intro-card {
+    width: min(100%, 420px);
+    min-height: 0;
+  }
+
+  .intro-card .presentation {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 12px 0 4px;
+  }
+}

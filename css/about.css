@@ -6,6 +6,9 @@ body {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: Arial, sans-serif;
   background-color: #f6f0e6;
   color: black;
@@ -47,16 +50,15 @@ nav ul li a:hover {
 
 .hero {
   display: flex;
-  justify-content: center; /* Centre horizontalement */
+  justify-content: center;
   align-items: center;
-  padding: 4%;
+  gap: clamp(24px, 5vw, 64px);
+  padding: clamp(20px, 4vw, 64px);
 }
 
 #carre {
-  margin-top: -40px;
-  position: flex;
-  width: 384px;
-  height: 384px;
+  width: min(100%, 384px);
+  aspect-ratio: 1;
   background-color: #ffffff;
   display: flex;
   justify-content: center;
@@ -80,36 +82,38 @@ nav ul li a:hover {
 }
 
 .image-placeholder img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover; /* L'image s'adapte sans déformation */
 }
 
 .text {
-  margin-left: 5%;
   text-align: left;
-  max-width: 28%;
-}
-
-@font-face {
-  font-family: "Adieu";
-  src: url("../fonts/Adieu-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
+  width: min(100%, 32rem);
+  min-width: 0;
+  font-family: "Inter", Arial, sans-serif;
 }
 
 .title {
-  font-family: "Adieu", sans-serif;
-  font-size: 24px;
-  margin-top: -9%;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 1.25rem;
 }
 
 .content {
-  font-family: "IBM Plex Sans", sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 30px;
-  margin-bottom: 5vh;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.content p {
+  margin: 0;
+}
+
+.content p + p {
+  margin-top: 1rem;
 }
 
 .contact {
@@ -149,7 +153,6 @@ nav ul li a:hover {
   font-size: 16px;
   color: #fff;
   background: #2e8b57;
-  font-family: "IBM Plex Sans", sans-serif;
   margin-bottom: 1%;
   transition: all 0.3s ease-in-out;
   text-decoration: none; /* Désactive le soulignement */
@@ -161,12 +164,11 @@ nav ul li a:hover {
 }
 
 footer {
+  box-sizing: border-box;
+  margin-top: auto;
   font-family: IBM Plex Mono, sans-serif;
   font-size: 12.5px;
   font-weight: 400;
-  position: fixed; /* Fixe le footer en bas */
-  bottom: 0;
-  left: 0;
   width: 100%; /* Largeur complète */
   background-color: black; /* Fond noir */
   color: white; /* Texte blanc */
@@ -334,29 +336,15 @@ footer {
   }
 
   #carre {
-    flex-direction: column;
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-    padding: 10px;
+    width: min(90%, 384px);
   }
 
   .text {
-    margin: 20px auto;
-    max-width: 90%;
-    text-align: center;
-  }
-
-  .title {
-    font-size: 18px;
-    text-align: left;
-    margin-top: 20px;
+    width: min(90%, 32rem);
   }
 
   .content {
-    font-size: 16px;
-    line-height: 26px;
-    text-align: left;
+    font-size: 1rem;
   }
 
   .contact {
@@ -379,7 +367,6 @@ footer {
   }
 
   footer {
-    position: static;
     padding: 20px 10px;
   }
 
